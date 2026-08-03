@@ -11,44 +11,34 @@ This work addresses two long-standing limitations of classical CFD-based vascula
 
 The paper additionally raises the ethical considerations of using approximate, ML-based hemodynamic models in clinical decision support — in particular the need to quantify and communicate uncertainty in regions where the solver is data-sparse.
 
-## What this repository contains
+## Status
 
-This repository contains the configuration files, training scripts, and analysis notebooks needed to reproduce the figures and quantitative results in the paper. The core PINN implementation lives in [VascuPINN](https://github.com/avcodes438/vascupinn) and is included here as a Git submodule.
+**This repository does not currently reproduce the paper.** It holds the case definitions and
+entry-point scripts; the configs, notebooks, geometries, and trained checkpoints are not
+released here.
+
+| Component | State |
+|---|---|
+| Case list and validation table (below) | Documented |
+| `scripts/run_all_experiments.sh`, `scripts/generate_figures.py` | Entry points only |
+| Per-case YAML configs | Not present |
+| Figure notebooks | Not present |
+| Geometries and inlet waveforms | Not present |
+| Trained checkpoints | Not released |
+
+The core PINN implementation lives in [VascuPINN](https://github.com/avcodes438/vascupinn) —
+itself a reference implementation, not the code that produced the published results.
 
 ```
 pinn-aneurysmal-bifurcated/
-├── configs/              # YAML configs per geometry case
-├── experiments/          # Geometry inputs and inlet waveforms
-├── notebooks/
-│   ├── figure_2_velocity_fields.ipynb
-│   ├── figure_3_wss_comparison.ipynb
-│   ├── figure_4_bifurcation_streamlines.ipynb
-│   └── table_1_validation_metrics.ipynb
-├── figures/              # Generated figures (gitignored)
-├── scripts/
-│   ├── run_all_experiments.sh
-│   └── generate_figures.py
-└── vascupinn/            # Git submodule → core implementation
+├── configs/              # (empty)
+├── experiments/          # (empty)
+├── notebooks/            # (empty)
+├── figures/              # (empty)
+└── scripts/
+    ├── run_all_experiments.sh
+    └── generate_figures.py
 ```
-
-## Reproducing the results
-
-```bash
-git clone --recurse-submodules https://github.com/avcodes438/pinn-aneurysmal-bifurcated.git
-cd pinn-aneurysmal-bifurcated
-
-python -m venv .venv && source .venv/bin/activate
-pip install -r vascupinn/requirements.txt
-pip install -r requirements.txt
-
-# Run all paper experiments (≈ 18 h on a single A100, ≈ 36 h on a 3090)
-bash scripts/run_all_experiments.sh
-
-# Regenerate figures from saved checkpoints
-python scripts/generate_figures.py
-```
-
-Trained checkpoints used in the paper are released separately on Zenodo — see `data/CHECKPOINTS.md` for download instructions.
 
 ## Cases included
 
@@ -62,7 +52,10 @@ Trained checkpoints used in the paper are released separately on Zenodo — see 
 
 ## Validation
 
-For each case the trained PINN is compared against a reference Newtonian CFD solution (OpenFOAM) at the same boundary conditions. Reported metrics: relative L2 error on velocity, peak-systolic and time-averaged WSS error, and timing.
+For each case the trained PINN is compared against a reference Newtonian CFD solution (OpenFOAM)
+at the same boundary conditions. Reported metrics: relative L2 error on velocity, peak-systolic
+and time-averaged WSS error, and timing. See the paper for the results; the comparison harness
+is not included in this repository.
 
 ## Citation
 
